@@ -147,7 +147,7 @@ http://localhost:8080
 
 ## 9. Screenshots
 
-- Dashboard
+- Dashboaard
 - Marriage Hall Booking Form
 - Booking Details
 - Booking Management
