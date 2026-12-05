@@ -147,13 +147,19 @@ http://localhost:8080
 
 ## 9. Screenshots
 
-- Dashboaard
-- Marriage Hall Booking Form
-- Booking Details
-- Booking Management
-- Update Booking
-- Booking Reports
-- Hall Information
+### Dashboard
+
+
+![Dashboard](DASHBOARD.png)
+
+### Add Hall Booking
+![Add Hall Booking](ADDHALLBOOKING.png)
+
+### Update Booking
+![Update Booking](UPDATE.png)
+
+### Delete Booking
+![Delete Booking](DELETE.png)
 
 ## 10. Project Resources
 
