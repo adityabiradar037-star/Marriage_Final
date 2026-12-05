@@ -1,53 +1,176 @@
-MARRIAGE HALL BOOKING MANAGEMENT SYSTEM - RUN IN ECLIPSE
+# Marriage Hall Booking Management System
 
-REQUIREMENTS
-1. JDK 17 or later
-2. Eclipse IDE for Enterprise Java and Web Developers (or Eclipse with Spring Tools)
-3. MySQL Server 8.x
-4. Internet connection for Maven dependencies and Bootstrap CDN
+A web-based Marriage Hall Booking Management System developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript and Bootstrap.
 
-IMPORT INTO ECLIPSE
-1. Extract MarriageHallBookingManagement.zip.
-2. Open Eclipse -> File -> Import -> Maven -> Existing Maven Projects.
-3. Browse to the extracted MarriageHallBookingManagement folder.
-4. Select pom.xml and click Finish. Wait for Maven dependencies to download.
-5. Open src/main/resources/application.properties.
-6. Change spring.datasource.password=YOUR_MYSQL_PASSWORD to your actual MySQL root password.
-   If your MySQL username is not root, change spring.datasource.username too.
-7. Start MySQL Server.
-8. Right-click MarriageHallBookingApplication.java -> Run As -> Java Application
-   (or Run As -> Spring Boot App if Spring Tools is installed).
-9. Open http://localhost:8080 in your browser.
+The system allows users to manage marriage hall bookings, enter customer details, select halls, schedule event dates, specify hall capacity and rent amounts, and manage booking records. It also provides booking reports and booking management features.
 
-PAGES
-Page 1: http://localhost:8080/ (home page with VIVAHA logo and wedding hall illustration)
-Page 2: http://localhost:8080/booking.html (booking management dashboard)
+## 1. Key Features
 
-FEATURES
-- Add, view, edit, cancel and permanently delete bookings.
-- Confirmation popup appears before cancel and delete.
-- Cancel changes status to CANCELLED and keeps the record.
-- Delete permanently removes the record after confirmation.
-- Five sample halls with fixed rent and capacity. Selecting a hall automatically fills both.
-- All halls have capacity above 50.
-- Event date must be in the future.
-- Same hall cannot be booked twice for the same date unless the earlier booking is CANCELLED.
-- Reports by date range, minimum capacity and status.
-- REST API under /api/v1/hall-bookings.
+- Manage marriage hall booking details.
+- Add, view, update and delete bookings.
+- Store customer name and hall information.
+- Select event dates for marriage hall bookings.
+- Specify hall capacity and rent amount.
+- Manage booking status (CONFIRMED, PENDING and CANCELLED).
+- Validate customer names to accept only alphabetic characters and spaces.
+- Validate event dates to allow only future dates.
+- Ensure hall capacity is greater than 50.
+- Ensure rent amount is greater than zero.
+- Prevent double booking of the same hall on the same event date.
+- Generate booking reports.
+- Store booking information in a MySQL database.
 
-SAMPLE HALLS AND PRICES
-Royal Palace Convention Hall - capacity 500 - Rs. 85,000
-Grand Lotus Wedding Hall - capacity 350 - Rs. 65,000
-Maharaja Banquet Hall - capacity 250 - Rs. 50,000
-Green Garden Function Hall - capacity 180 - Rs. 35,000
-Sree Lakshmi Kalyana Mantapa - capacity 120 - Rs. 25,000
+## 2. Technologies Used
 
-DATABASE
-The app connects to MySQL database marriage_hall_db. The JDBC URL creates the database if it does not exist.
-Hibernate creates/updates the MarriageHallBookings table on startup (ddl-auto=update).
-A matching manual schema is included at src/main/resources/schema.sql.
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| UI Framework | Bootstrap |
+| Backend | Java 21, Spring Boot 3.4.2 |
+| Database | MySQL 8 |
+| ORM | Spring Data JPA / Hibernate |
+| Validation | Jakarta Bean Validation |
+| Build Tool | Maven |
+| IDE | Eclipse / Spring Tools |
+| Deployment | Localhost |
+| Version Control | Git and GitHub |
 
-IMPORTANT
-- The rent and capacity are assigned by the backend based on the selected hall. They are not free-text fields.
-- The sample hall names and prices are demo values. Edit the hallCatalog map in MarriageHallServiceImpl.java to change them.
-- This is a local mini-project demo; it does not include authentication or real payment processing.
+## 3. Project Architecture
+
+The application follows a layered architecture:
+
+- **Presentation Layer:** MarriageHallController
+- **Business Layer:** Service Layer
+- **Persistence Layer:** MarriageHallRepository
+- **DTO Layer:** HallBookingDTO
+- **Entity Layer:** MarriageHallBooking
+- **Database Layer:** MySQL
+
+## 4. Database Setup
+
+### Prerequisites
+
+- JDK 21 or later
+- MySQL 8
+- Eclipse IDE or Spring Tools
+- Maven
+
+### Create the Database
+
+Start MySQL and execute:
+
+```sql
+CREATE DATABASE MarriageHallBookings;
+```
+
+The application is configured to create or update the required database table automatically using JPA schema-generation settings.
+
+### Configure Database Connection
+
+For local development, configure the following environment variables:
+
+| Variable | Description | Example |
+|---|---|---|
+| DB_URL | MySQL connection URL | jdbc:mysql://localhost:3306/MarriageHallBookings |
+| DB_USERNAME | MySQL username | root |
+| DB_PASSWORD | MySQL password | Your local MySQL password |
+
+**Security:** Do not upload actual database passwords or other secrets to GitHub.
+
+## 5. How to Run the Project Locally
+
+1. Install JDK 21 or later and MySQL 8.
+2. Open Eclipse or Spring Tools.
+3. Import the project as an Existing Maven Project.
+4. Configure the database connection in `application.properties`.
+5. Make sure MySQL is running.
+6. Locate `MarriageHallBookingApplication.java`.
+7. Right-click and select **Run As → Java Application** or **Spring Boot App**.
+8. Open the application in your browser:
+
+http://localhost:8080
+
+## 6. Built-in Booking Rules and Validations
+
+- Customer names must contain only letters and spaces.
+- Customer names cannot be blank.
+- Hall names cannot be blank.
+- Event dates must be in the future.
+- Hall capacity must be greater than 50.
+- Rent amount must be greater than zero.
+- Booking status must be CONFIRMED, PENDING or CANCELLED.
+- Duplicate hall bookings for the same event date are prevented.
+- Input validation is handled using Jakarta Bean Validation.
+- Invalid booking requests return HTTP 400.
+- Booking records are stored in MySQL.
+
+## 7. REST API Endpoints
+
+**Base URL:** `/api/v1/hall-bookings`
+
+| Operation | HTTP Method | Endpoint |
+|---|---|---|
+| Add booking | POST | `/api/v1/hall-bookings` |
+| Display all bookings | GET | `/api/v1/hall-bookings` |
+| Get booking by ID | GET | `/api/v1/hall-bookings/{id}` |
+| Update booking | PUT | `/api/v1/hall-bookings/{id}` |
+| Delete booking | DELETE | `/api/v1/hall-bookings/{id}` |
+| Date report | GET | `/api/v1/hall-bookings/reports/date` |
+| Hall report | GET | `/api/v1/hall-bookings/reports/hall` |
+| Customer report | GET | `/api/v1/hall-bookings/reports/customer` |
+| Hall information | GET | `/api/v1/hall-bookings/halls` |
+
+*Note: Confirm the exact report query parameters and response codes from your controller implementation.*
+
+### Sample Booking Request
+
+POST `/api/v1/hall-bookings`
+
+```json
+{
+  "customerName": "Ananya Rao",
+  "hallName": "Royal Palace Hall",
+  "eventDate": "2027-01-15",
+  "hallCapacity": 500,
+  "rentAmount": 75000,
+  "bookingStatus": "CONFIRMED"
+}
+```
+
+## 8. Live Demo
+
+**Local Application:**
+
+http://localhost:8080
+
+**Deployment Platform:** Localhost
+
+## 9. Screenshots
+
+- Dashboard
+- Marriage Hall Booking Form
+- Booking Details
+- Booking Management
+- Update Booking
+- Booking Reports
+- Hall Information
+
+## 10. Project Resources
+
+- Frontend files: `src/main/resources/static`
+- Application configuration: `src/main/resources/application.properties`
+- Maven configuration: `pom.xml`
+- Controller: `MarriageHallController.java`
+- DTO: `HallBookingDTO.java`
+- Entity: `MarriageHallBooking.java`
+- Repository: `MarriageHallRepository.java`
+
+## 11. Author Details
+
+**Name:** Aditya  
+**Project:** Marriage Hall Booking Management System  
+**Department:** Computer Science and Engineering
+
+---
+
+**Marriage Hall Booking Management System | Academic Project**
