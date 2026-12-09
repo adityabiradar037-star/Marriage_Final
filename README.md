@@ -1,13 +1,3 @@
-Deployedlink-https://marriage-booking-production.up.railway.app/
-
-
-
-
-
-
-
-
-
 # Marriage Hall Booking Management System
 
 A web-based Marriage Hall Booking Management System developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript and Bootstrap.
@@ -154,7 +144,7 @@ POST `/api/v1/hall-bookings`
 http://localhost:8080
 
 **Deployment Platform:** Localhost
-
+Deployedlink-https://marriage-booking-production.up.railway.app/
 ## 9. Screenshots
 
 ### Dashboard
